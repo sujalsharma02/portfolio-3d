@@ -670,6 +670,23 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
     const phoneBackPainted = useLoader(TextureLoader, isTouch ? dummyTex : '/textures/studio/phone_back_painted.webp');
     const phoneSidePainted = useLoader(TextureLoader, isTouch ? dummyTex : '/textures/studio/phone_side_painted.webp');
 
+    useMemo(() => {
+        const texs = [
+            frontTex, frontPaintedTex,
+            monitorBack, monitorTop, monitorBottom, monitorLeft, monitorRight,
+            monitorBackPainted, monitorTopPainted, monitorBottomPainted, monitorLeftPainted, monitorRightPainted,
+            tvBack, tvTop, tvBottom, tvSide,
+            tvBackPainted, tvTopPainted, tvBottomPainted, tvSidePainted,
+            phoneBack, phoneSide,
+            phoneBackPainted, phoneSidePainted
+        ];
+        texs.forEach(t => {
+            if (t && typeof t !== 'string') {
+                t.colorSpace = THREE.SRGBColorSpace;
+            }
+        });
+    }, [frontTex, frontPaintedTex]);
+
     // Build texture config for current device type
     // Each entry: { sketch, painted } — if painted is null, that face won't have reveal
     const faceConfig = useMemo(() => {
